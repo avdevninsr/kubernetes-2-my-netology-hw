@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: netology-web
+  labels:
+    app: netology-web
+spec:
+  containers:
+    - name: echoserver
+      image: gcr.io/kubernetes-e2e-test-images/echoserver:2.2
+      command: ["/bin/sh", "-c"]
+      args:
+        - |
+          sed -i 's/8080/18082/g; s/8443/18442/g' /etc/nginx/nginx.conf
+          exec /usr/local/bin/run.sh
+      ports:
+        - name: http-custom
+          containerPort: 18082
+          hostPort: 18082
+          hostIP: 0.0.0.0
+          protocol: TCP

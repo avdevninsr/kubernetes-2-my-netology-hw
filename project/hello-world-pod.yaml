@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-world
+  labels:
+    app: hello-world
+spec:
+  containers:
+    - name: echoserver
+      image: gcr.io/kubernetes-e2e-test-images/echoserver:2.2
+      command: ["/bin/sh", "-c"]
+      args:
+        - |
+          sed -i 's/8080/18081/g; s/8443/18441/g' /etc/nginx/nginx.conf
+          exec /usr/local/bin/run.sh
+      ports:
+        - name: http-custom
+          containerPort: 18081
+          hostPort: 18081
+          hostIP: 0.0.0.0
+          protocol: TCP
